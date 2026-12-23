@@ -1,0 +1,116 @@
+{
+  "dataset": {
+    "source": "https://www.openml.org/data/v1/download/1673544/creditcard.arff",
+    "sha256": "fdaf12730dc1fc426f318b71349f24f5c5fd00aa1152940be7e7509ae3d89d2a",
+    "rows": 284807,
+    "fraud": 492,
+    "min_time": 0,
+    "max_time": 172792,
+    "min_amount": 0.0,
+    "bytes": 150829308,
+    "real_anonymized": true
+  },
+  "environment": {
+    "spark": "4.0.1",
+    "sklearn": "1.8.0",
+    "python": "3.12.16",
+    "master": "local[4]",
+    "catalog": "local Hive/Derby",
+    "cpu_count": 9,
+    "cloud_run": false
+  },
+  "engineered_columns": [
+    "amount_log",
+    "count_prev60s",
+    "count_prev300s",
+    "mean_amount_prev60s",
+    "mean_amount_prev300s",
+    "amount_to_mean300s"
+  ],
+  "checks": {
+    "60s_counts_and_means_match_numpy_all_rows": true,
+    "300s_counts_and_means_match_numpy_all_rows": true,
+    "amount_transforms_match_numpy_all_rows": true,
+    "row_and_fraud_counts_preserved": true,
+    "no_null_features": true,
+    "hive_count_reconciled": true,
+    "binary_class_and_nonnegative_amount": true
+  },
+  "timings_seconds": {
+    "ingest_and_validate": 6.634321454999963,
+    "feature_build_write": 5.601291217000039,
+    "hive_count": 0.43351132499998357
+  },
+  "hive_counts": {
+    "row_count": 284807,
+    "fraud_count": 492
+  },
+  "split_cutoffs": {
+    "validation_time": 120396,
+    "test_time": 145247
+  },
+  "partitions": {
+    "train": {
+      "rows": 170882,
+      "fraud": 360,
+      "time_min": 0,
+      "time_max": 120395
+    },
+    "validation": {
+      "rows": 56962,
+      "fraud": 57,
+      "time_min": 120396,
+      "time_max": 145245
+    },
+    "test": {
+      "rows": 56963,
+      "fraud": 75,
+      "time_min": 145247,
+      "time_max": 172792
+    }
+  },
+  "models": {
+    "baseline": {
+      "feature_count": 29,
+      "fit_seconds": 2.0291614770000024,
+      "validation": {
+        "roc_auc": 0.9758988896545027,
+        "average_precision": 0.7829327418790846,
+        "review_budget": 285,
+        "precision_at_budget": 0.1649122807017544,
+        "recall_at_budget": 0.8245614035087719
+      },
+      "test": {
+        "roc_auc": 0.9778964515070547,
+        "average_precision": 0.8006943786146242,
+        "review_budget": 285,
+        "precision_at_budget": 0.23157894736842105,
+        "recall_at_budget": 0.88
+      }
+    },
+    "engineered": {
+      "feature_count": 35,
+      "fit_seconds": 2.2994316510000203,
+      "validation": {
+        "roc_auc": 0.9826207730027116,
+        "average_precision": 0.7843343919125152,
+        "review_budget": 285,
+        "precision_at_budget": 0.1649122807017544,
+        "recall_at_budget": 0.8245614035087719
+      },
+      "test": {
+        "roc_auc": 0.9666718229972343,
+        "average_precision": 0.7917191636679553,
+        "review_budget": 285,
+        "precision_at_budget": 0.21754385964912282,
+        "recall_at_budget": 0.8266666666666667
+      }
+    }
+  },
+  "limitations": [
+    "PCA inputs supplied by dataset publisher; cannot establish preprocessing fit scope",
+    "No card or merchant IDs; windows are global transaction stream, not per-card",
+    "Historical offline replay, not production or AWS EMR",
+    "No training-speed improvement claim; same model specification, added features evaluated vs baseline"
+  ]
+}
