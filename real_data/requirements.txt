@@ -1,0 +1,6 @@
+pyspark==4.0.1
+pandas==2.2.3
+numpy==2.3.5
+pyarrow==25.0.1
+scikit-learn==1.8.0
+pytest>=8,<10
