@@ -9,6 +9,10 @@ features is the downstream consumer and the end-to-end check that the features c
 generated to mimic real transaction-network statistics. No real cardholders, merchants or
 transactions are involved, and results here say nothing about real-world fraud rates.
 
+## Real-data extension (ULB / Worldline)
+
+The [real-data benchmark](real_data/README.md) processes 284,807 anonymized, real European card transactions using local PySpark and Hive, creates six validated features, and compares baseline versus engineered models on a chronological holdout. The Spark feature build and Parquet write took 5.60 seconds; the engineered model achieved 0.9667 ROC-AUC and 0.7917 average precision, below the baseline on the held-out test. This is a separate local execution, not the synthetic EMR run described below. See the [recorded metrics](real_data/results/results.json).
+
 ## Dataset
 
 [IBM TabFormer](https://github.com/IBM/TabFormer), `card_transaction.v1.csv`: 24,386,900 rows,
